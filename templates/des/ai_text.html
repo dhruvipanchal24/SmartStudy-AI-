@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI powered Test</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            font-family: 'Poppins',sans-serif;
+
+        }
+        body{
+            height: 100vh;
+            background: linear-gradient(135deg,#e3f2fd,#ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color:white;
+        }
+        .mainbox{
+            text-align: center;
+            background: #1e293b;
+            padding: 50px 40px;
+            border-radius: 18px;
+            width : 90%;
+            max-width: 600px;
+            box-shadow: 0 0 40px rgba(0,255,200,0.25);
+            animation : fadeIn 1s ease-in-out;
+        }
+        h2{
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #22d3ee;
+
+        }
+        p{
+            font-size: 16px;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+        button{
+            background: linear-gradient(90deg,#22d3ee,#06b6d4);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #000;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover{
+            transform: scale(1.07);
+            box-shadow: 0 0 15px #22d3ee;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity: 0;
+                transform: translateY(20px);
+
+            }
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="mainbox">
+     <h2>🤖AI powered Test</h2>
+      <p> 🧠 smart Evalution | 📊 Performance Analysis</p>
+     <a href="{% url 'ai_question' 1 %}">
+        <button>🚀 Start AI Test</button>
+    </a>
+    </div>
+</body>
+</html>

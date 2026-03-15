@@ -1,0 +1,91 @@
+{% extends "des/base.html" %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{%block title %}About Us {% endblock %}</title>
+    {% block content %}
+    <style>
+      
+        .about-container{
+            width : 90%;
+            max-width: 1200px;
+            padding : 40px auto;
+
+            margin : 60px auto;
+            background: #ffffff;
+            padding : 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+            font-family: 'Segoe UI',sans-serif;
+            line-height: 1.7;
+            color :  #374151;
+        }
+        h1{
+            font-size: 34px;
+            color : #5d42d3;
+            margin-bottom: 18px;
+
+        }
+        .subtitle{
+            color: gray;
+            margin-bottom: 30px;
+            font-size: 20px;
+            border-left: 4px solid #4f46e5;
+            padding-left: 12px;
+
+        }
+        p{
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+        .highlight {
+            color : #6a0dad;
+            font-weight: bold;
+        }
+        .team-box{
+            margin-top: 30px;
+            padding: 20px;
+            background: #f3e8ff;
+            border-radius: 10px;
+        }
+        
+
+    </style>
+
+</head>
+<body>
+    
+   
+    <div class="about-container">
+        <h1>About Us</h1>
+        <div class="subtitle">Learn more about our platform</div>
+        <p>Welcome to our <span class="height">Smart Learning Platform</span></p>
+        <p>
+            This platform is designed to help students practice quizzes,generate AI-based assingnments ,manage notes and improve their knowlege interactive way.
+
+        </p>
+        <p>  
+            We focus combining <span class="highlight">Technology +education </span> to create a modern learnig experence that is both efficient and enjoyable.
+        </p>
+        <div class="team-box">
+            
+                <p><strong>Our vision</strong></p>
+                <p>
+                    To empower students with smart tools that enhance understanding creativity,and producivity
+                    in thier acadamic journey.
+                </p>
+        
+          
+        </div>
+    </div>
+    {% endblock %}
+   
+</body>
+</html>

@@ -1,0 +1,114 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body{
+            margin:0;
+            font-family: 'Poppins',sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg,#f5f7ff,#ebe9ff,#e2e0ff);
+        }
+        .login-card{
+            width: 360px;
+            padding: 35px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 40px rgba(120,100,255,0.2);
+            text-align: center;
+            border:1px solid rgba(255,255,255,0.4);
+        }
+        .login-card h2{
+            margin-bottom: 25px;
+            color: #5a54d1;
+            font-weight: 600;
+
+        }
+        .input-group{
+            text-align: left;
+            margin-bottom: 18px;
+        }
+        .input-group input{
+            width:100%;
+            padding:12px;
+            margin-top:6px;
+            border-radius: 12px;
+            border: 1px solid #dcd9ff;
+            background: #fff;
+            outline: none;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+        .input-group input:focus{
+            border-color: #695bdf;
+            box-shadow: 0 0 8px rgba(122,108,255,0.3);
+        }
+
+        .btn-login{
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            color:white;
+            background: linear-gradient(135deg,#7a6cff,#9f8bff);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-login:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(122,108,255,0.4);
+        }
+        .extra-links{
+            margin-top: 15px;
+            font-size: 13px;
+
+        }
+        .extra-links a{
+            text-decoration: none;
+            color: #6c63ff;
+            font-weight: 500;
+
+        }
+        .extra-links a:hover{
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+    <h2>Login</h2>
+    <form action="" method="POST">
+        {% csrf_token %}
+       
+       
+        <div class="input-group">
+            <label for=""> username</label>
+            {{ form.username }}
+
+        </div>
+        <div class="input-group">
+            <label for=""> Password</label>
+            {{ form.password }}
+
+        </div>
+        <button type="submit" class="btn-login">Login</button>
+    </form>
+    <div class="extra-links">
+        <p>Don't have an account? <a href="{% url 'signup' %}" class="signup-link">Create a new account</a>
+    </div>
+
+
+        
+ </div>       
+</body>
+</html>

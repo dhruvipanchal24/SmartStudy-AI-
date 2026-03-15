@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assinment Generator</title>
+    <style>
+        body{
+            background: linear-gradient(135deg,#f8f7ff,#ede9fe);
+            font-family: "Poppins",sans-serif;
+            height : 100vh;
+            display : flex;
+            justify-content: center;
+            align-items: center;
+            color : #3b2f63;
+
+        }
+        button{
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(90deg,#8b5cf6,#7c3aed);
+            color: white;
+            transition: 0.3s;
+            
+        }
+        h2 {
+        color : #4c1d95;
+        font-weight: 600;
+        margin-bottom: 25px;
+      }
+
+      button:hover{
+            transform: scale(1.08);
+        }
+      .container{
+        background: rgba(255,255,255,0.85);
+            width: 380px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(255,140,0,0.12),
+                       0 10px 25px rgba(124,58,237,0.25);
+            backdrop-filter:  blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+      }
+      form input{
+            width: 80%;
+            padding: 12px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+
+            border-radius: 10px;
+            border: 1px solid #cfe3ff;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+        input:focus{
+            border-color: #695bdf;
+            box-shadow: 0 0 8px rgba(122,108,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h2>AI Assinment Generator</h2>
+    <form method="post" action="{% url 'ai_conten' %}">
+        {% csrf_token %}
+        <input type="text" name="topic" placeholder="Enter Topic" required>
+        <button type="submit"> Generate</button>
+
+    </form>
+
+    
+    </div>
+</body>
+</html>

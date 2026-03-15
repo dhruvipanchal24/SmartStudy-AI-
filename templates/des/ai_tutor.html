@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tutor</title>
+    <style>
+        *{
+            margin :0;
+            padding : 0;
+            box-sizing: border-box;
+            font-family: 'Poppins',sans-serif;
+        }
+        body{
+            height : 100vh;
+            background: linear-gradient(135deg,#f3e8ff,#ddd6fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .ai-container{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .ai-card{
+            background: rgba(255,255,255,0.85);
+            width: 380px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(255,140,0,0.12),
+                       0 10px 25px rgba(124,58,237,0.25);
+            backdrop-filter:  blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float{
+            0% {transform: translateY(0);}
+            50% { transform: translateY(-10px);}
+            100% { transform: translateY(0);}
+        }
+        .ai-card h2{
+            color : #5b21b6;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .subtitle{
+            color : #6b7280;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+        .ai-card input{
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            background: #fafafa;
+            color: #111;
+            outline: none;
+            transition: 0.3s;
+        }
+        .ai-card input:focus{
+            border-color : #8b5cf6;
+            box-shadow: 0 0 15px rgba(139,92,246,0.25);
+        }
+        .ai-card button{
+            margin-top: 15px;
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#8b5cf6,#7c3aed);
+            color : #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .ai-card button:hover{
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(124,58,237,0.45);
+        }
+        .answer-box{
+            margin-top: 20px;
+            padding: 15px;
+            min-height: 80px;
+            background: #f5f5f3ff;
+            border-radius: 12px;
+            color : #374151;
+            font-size: 14px;
+            text-align: left;
+        }
+
+    </style>
+    <script>
+       async function askAI(){
+            const question = document.getElementById("questionInput").value;
+            const answerBox= document.getElementById("answerBox");
+
+            if(question.trim() === ""){
+                answerBox.innerText = "! please enter a question";
+                return;
+            }
+            answerBox.innerText = "🤖 AI is thinking ...\n \n Answer will come here.";
+            const response = await fetch(`/dashboard/api/ai-tutor/?question=${encodeURIComponent(question)}`);
+            const data = await response.json();
+            answerBox.innerText= data.answer;
+        }
+    </script>
+</head>
+<body>
+    <div class="ai-container">
+        <div class="ai-card">
+            <h2>🤖AI Tutor</h2>
+            <p class="subtitle">Ask anything & learn smarter</p>
+            <input type="text" id="questionInput" placeholder="Ask your question...">
+            <button onclick="askAI()">Ask AI</button>
+            <div class="answer-box" id="answerBox">Your Answer will appear here...</div>
+        </div> 
+    </div>
+
+
+    
+</body>
+</html>

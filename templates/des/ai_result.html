@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>result</title>
+    <style>
+        body{
+            background: linear-gradient(135deg,#f8f7ff,#ede9fe);
+            font-family: "Poppins",sans-serif;
+            height : 100vh;
+            display : flex;
+            justify-content: center;
+            align-items: center;
+            color : #3b2f63;
+
+        }
+      .report-card{
+          background: #ffffff;
+          padding : 35px;
+          border-radius: 22px;
+          width : 360px;
+          text-align: center;
+          box-shadow: 0 25px 45px rgba(120,102,255,0.25);
+          animation : fadeIn 1s ease-in-out;
+      }
+      h1{
+        color : #4c1d95;
+        font-weight: 600;
+        margin-bottom: 25px;
+      }
+      .progress-container{
+        position: relative;
+        width : 160px;
+        height: 160px;
+        margin : auto;
+      }
+      .progress-ring circle{
+        fill:none;
+        stroke-width : 12;
+        
+      }
+      .progress-ring .bg{
+        stroke: #e5e1ff;
+
+      }
+
+      .progress-ring .progress{
+        stroke: #8b5cf6;
+        stroke-dasharray:440 ;
+        stroke-dashoffset: 440;
+        stroke-linecap: round;
+        transition: stroke-dashoffest 1.5e ease;
+      }
+      .percentage{
+        position: absolute;
+        top : 50%;
+        left :50%;
+        transform: translate(-50%,-50%);
+        font-size: 34px;
+        font-weight: 700;
+        color : #4c1d95;
+        
+      }
+      .suggestion{
+        margin-top: 28px;
+        color : #5b21b6;
+        font-size: 15px;
+        
+      }
+      .btn {
+        margin-top: 28px;
+        background: linear-gradient(135deg,#8b5cf6,#a78bfa);
+        border : none;
+        padding: 12px 28px;
+        border-radius: 14px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+      .btn:hover{
+        
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(139,92,246,0.4);
+      }
+      @keyframes fadeIn {
+        from {
+            opacity: 0; transform: translateY(20px)scale(0.95);}
+        to {opacity: 1; transform: translateY(0) scale(1);}
+        }
+      
+    </style>
+    <script>
+        let accurancy =75 ;
+        let counter = 0;
+
+        const circle = document.querySelector(".progress");
+        const text = document.getElementById("accurancy");
+
+        const radius = 70;
+        const circumference = 2* Math.PI*radius;
+
+        circle.style.strokeDasharray = circumference ;
+        let interval = setInterval(() =>{
+            if(counter <=accurancy){
+                text.innerText = counter ;
+                circle.style.strokeDashoffset= circumference -(counter /100)*circumference;
+                counter++;
+            }
+            else {
+                clearInterval(interval);
+            }
+        },20);
+    </script>
+</head>
+<body>
+    <div class="report-card">
+       <h2>🤖 AI Performance Report</h2>
+       <div class="progress-container">
+        <svg class="progress-ring" width="160" height="160">
+            <circle class="bg" cx="80" cy="80" r="70">
+
+            </circle>
+            <circle class="progress" cx="80" cy="80" r="70">
+
+            </circle>
+        </svg>
+            <div class="percentang">
+                <span id="accurancy">0</span>%
+   
+            </div>
+
+        
+       </div>
+       <p class="suggestion">🧠 AI suggestion:
+        <b> Practice Weak Topics</b></p>
+        <a href="{% url 'dashboard' %}">
+        <button class="btn"> GO Home</button></a>
+      
+    </div>
+</body>
+</html>

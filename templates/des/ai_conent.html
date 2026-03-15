@@ -1,0 +1,135 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-content</title>
+    <style>
+        body{
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+           
+            background-size: 400% 400%;
+            animation: gradientFlow 12s ease infinite;
+            font-family: "Segoe UI",sans-serif;
+            background: linear-gradient(-45deg,#f8f7ff,#ede9fe);
+            font-family: "Poppins",sans-serif;
+            height : 100vh;
+            display : flex;
+            justify-content: center;
+            align-items: center;
+            color : #3b2f63;
+
+
+        }
+        /* body ::before{
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle,rgba(0,245,255,0.15),transparent 70%);
+            filter: blur(60px);
+            z-index: 0;
+        } */
+        @keyframes gradientFlow {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100%{background-position: 0% 50%;}
+        }
+        .ai-result{
+            /* margin-top: 25px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: left;
+            color :white;
+            border: 1px solid rgba(255,255,255,0.12);
+            animation: fadeIn 0.4s ease; */
+
+            background: rgba(240, 225, 225, 0.85);
+            width: 80%;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(255,140,0,0.12),
+                       0 10px 25px rgba(124,58,237,0.25);
+            backdrop-filter:  blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            
+            animation: float 3s ease-in-out infinite;
+        }
+        .ai-result h2{
+            margin-bottom: 15px;
+            font-size: 20px;
+            letter-spacing: 0.3px;
+
+        }
+        .result-block{
+            margin-bottom: 14px;
+        }
+        .result-block span{
+            font-size: 13px;
+            font-weight: bold;
+            color : #00f5ff;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .result-block p{
+            font-size: 14px;
+            color : rgba(255,255,255,0.75);
+            line-height: 1.5;
+        }
+        .result-block ul{
+            padding-left: 18px;
+            color : rgba(255,255,255,0.75);
+            font-size: 14px;
+
+        }
+        .result-block li {
+            margin-bottom: 3px;
+        }
+
+    </style>
+
+</head>
+<body>
+    <div class="ai-result">
+    <div class="ai-badge">AI Generated Response.</div>
+    <h2>{{ topic }} Introduction</h2>
+
+    <div class="result-bolck">
+        <span>Defination</span>
+        <p>
+            {{ topic }}is high-level Versatile programing language konwn for its simplicity and readability  .It is widly used in modern software.
+        </p>
+    </div>
+    <div class="result-bolck">
+        <span>Explanation</span>
+        <p>
+           {{ topic }} supports multiple programing paradigms and is used in web development,data science, automation ,AI and more.
+
+        </p>
+
+    </div>
+    <div class="result-bolck">
+        <span>Advantages</span>
+        <ul>
+            <li>Easy to Learn & use</li>
+            <li>Clean Syantax</li>
+            <li>Large Ecosystem</li>
+            <li>Cross-plateform Support</li>
+        </ul>
+    </div>
+    <div class="result-bolck">
+        <span>Conclusion</span>
+        <p>Due to its flexibility and powerful libraries ,{{ topic }} has become one of the most important technologies in modern computing.</p>
+    </div>
+
+
+    </div>
+</body>
+</html>

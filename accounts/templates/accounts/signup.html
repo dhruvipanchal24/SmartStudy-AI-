@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignUp</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family: 'roboto', sans-serif;
+        }
+        body{
+            margin:0;
+            font-family: 'Poppins',sans-serif;
+            padding:0;
+            background: linear-gradient(135deg,#f8f9ff,#ecebff,#e6a4ff);
+          
+            display:flex;
+            justify-content: center;
+            align-items:center;
+        }
+        .signup-container{
+            background: rgba(255,255,255,0.75);
+            background: white;
+            margin:60px auto;
+
+            width: 95%;
+            max-width: 600px;
+            padding:45px ;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.4);
+           
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        .signup-container h2{
+            text-align: center;
+            margin-bottom:25px;
+            color:#1e3c72;
+
+        }
+        form input{
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+
+            border-radius: 10px;
+            border: 1px solid #cfe3ff;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        form button{
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            color:white;
+            background: linear-gradient(135deg,#7a6cff,#9f8bff);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        form button:hover{
+            background: #6dd5fa;
+            color: #333;
+            opacity:0.9;
+
+        }
+        .links{
+            margin-top: 15px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .links a{
+            color: #2980b9;
+            text-decoration: none;
+            margin: 0 5px;
+            transition: 0.3s;
+        }
+        .links a:hover{
+            text-decoration: underline;
+        }
+        .error-list{
+            color:red;
+            margin-bottom: 10px;
+            list-style: none;
+            padding-left:0;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+
+    <h2>Create Account</h2>
+    <form action="" method="POST">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {{ form.username.errors}} 
+        {{ form.email.errors }}
+        {{ form.password1.errors}}
+        {{ form.password2.errors}}
+
+       {{ form.as_p }}
+        <button type="submit">signup</button>
+    </form>
+    <div class="links">
+        Already have a account ? <a href="{% url 'login' %}">Login</a><br>
+        <a href="{% url 'password_reset' %}">Forgot Password?</a>
+    </div>
+    </div>
+</body>
+</html>

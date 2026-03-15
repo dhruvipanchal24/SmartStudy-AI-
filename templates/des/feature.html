@@ -1,0 +1,95 @@
+{% extends "des/base.html" %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{%block title %}Features {% endblock %}</title>
+    {% block content %}
+    <style>
+        .features-section{
+            background: #f5f7fb;
+            padding : 30px 0 60px;
+        }
+        .feature-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap : 28px;
+            margin-top: 30px;
+
+        }
+        .feature-item{
+            background: #ffffff;
+            padding : 26px 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: 0.2s ease;
+        }
+        .feature-item:hover{
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+
+        }
+        .feature-item h2{
+            margin-bottom: 0 0 8px 0;
+            font-size: 18px;
+            color : #1f2d3d;
+            font-weight: 600;
+
+        }
+        .feature-item p{
+            margin: 0;
+            font-size: 14px;
+            color : #6b7a8c;
+            line-height: 1.7;
+        }
+        h2{
+            font-size: 34px;
+            color : #5d42d3;
+            margin-bottom: 18px;
+        }
+    </style>
+</head>
+<body>
+    <section class="features-section">
+        <div class="content-block">
+            <h2>AI classRoom Features</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>Smart learnig Assistant</h3>
+                    <p>AI-powered Assistant that help students understanding concept, answer questions ,and provide instant explanations.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Automated Quiz Generation</h3>
+                    <p>generate Quizees automatically from study material to help students practice and evaluate their understanding.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>personalized Learning</h3>
+                    <p>Ai analyzes student performance and provide insights to improve learing efficiency and outcomes</p>
+
+                </div>
+                <div class="feature-item">
+                    <h3>Student Progress Tracking</h3>
+                    <p>Monitor learing progress,quiz results and activity to ensure continuos improvement.</p>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+    {% endblock %}
+</body>
+</html>

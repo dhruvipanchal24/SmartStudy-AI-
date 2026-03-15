@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" name="csrf-token" content="{{ csrf_token }}">
+<title>AI Classroom Chat</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.chat-container {
+    width: 380px;
+    height: 520px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.chat-header {
+    background: #6f42c1;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.chat-window {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #faf9fd;
+}
+
+.message {
+    max-width: 75%;
+    padding: 10px 14px;
+    margin: 8px 0;
+    border-radius: 12px;
+    line-height: 1.4;
+    font-size: 14px;
+    word-wrap: break-word;
+}
+
+.user {
+    background: #6742c1;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 3px;
+}
+
+.bot {
+    background: #ede7f6;
+    color: #333;
+    margin-right: auto;
+    border-bottom-left-radius: 3px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    background: white;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px 12px ;
+    border: 1px solid #eee;
+    border-radius: 20px;
+    outline: none;
+    font-size: 14px;
+}
+.chat-input:focus{
+    border-color: #6f42c1;
+}
+
+.chat-input button {
+    margin-left: 8px;
+    padding: 10px 16px;
+    border: none;
+    background:#6f42c1;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.chat-input button:hover {
+    background:#59339d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">AI Classroom Assistant</div>
+
+    <div class="chat-window" id="chat-window">
+        <div class="message bot">Hello 👋 Ask me anything!</div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="user-input" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("user-input");
+    let text = input.value.trim();
+    if (text === "") return;
+
+    let chat = document.getElementById("chat-window");
+
+    let userMsg = document.createElement("div");
+    userMsg.className = "message user";
+    userMsg.innerText = text;
+    chat.appendChild(userMsg);
+
+    // Dummy bot reply
+    
+
+    fetch("/dashboard/chatbot/",{
+        method:"POST",
+        headers:{
+            'Content-Type':'application/json',
+            'X-CSRFToken':'{{csrf_token}}'
+        },
+        body: JSON.stringify({
+            "message":text
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        let botMsg = document.createElement("div");
+        botMsg.className = "message bot";
+        botMsg.innerText = data.reply;
+        chat.appendChild(botMsg);
+
+    
+        chat.scrollTop = chat.scrollHeight;
+    })
+    .catch(error => 
+         console.error("Error:",error));
+    
+}
+</script>
+
+</body>
+</html>
+
+

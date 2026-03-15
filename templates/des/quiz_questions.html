@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>quiz_questions</title>
+    <style>
+      body{
+        margin:0;
+        font-family: 'Poppins',sans-serif;
+        background: linear-gradient(135deg,#ffffff,#f3e8ff);
+        display: flex;
+        align-items: center;
+        
+        justify-content: center;
+        height :100vh;
+        
+       
+      }
+      .question-container{
+        width: 90%;
+        max-width: 850px;
+        min-height: auto;
+        
+       
+        padding: 10px;
+        align-items: left;
+        margin: auto;
+        max-width: 1000px;
+        display: block;
+        
+        /* margin-bottom: 300px; 
+        margin-top: 400px;  */
+       
+      }
+      h2{
+        text-align: center;
+        font-size: 34px;
+        color: #4c1d95;
+        margin-bottom: 30px;
+      }
+       .question-card{
+        background: #f5f5f5;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        width: 80%;
+        max-width: 900px;
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 1.4;
+        margin: auto;
+            
+           
+      } 
+      .question-card:hover{
+        transform: translateY(-4px);
+        box-shadow: 0 14px 35px rgba(148, 86, 240, 0.25);
+      }
+      .question-text{
+        font-size: 18px;
+        font-weight: 600;
+        color : #3b0764;
+        margin-bottom : 14px ;
+        font-weight: 600;
+        font-size: 18px;
+        width: 100%;
+            
+        line-height: 1.4;
+            
+
+      }
+     .option{
+            display: block;
+            background: #ede9fe;
+            margin-bottom: 3px;
+            padding: 4px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            height: 90px;
+            flex-direction: column;
+            justify-items: center;
+            padding: 0;
+            width: 100%;
+            line-height: 1.2;
+            
+            
+            border: 2px solid transparent;
+            /* white-space: nowrap; */
+     }
+     .option:hover{
+       background: #ede9fe;
+       border-color: #6d28d9 ;
+
+     }
+     .option input{
+      margin-right:10px;
+     }
+     button{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      margin-top: 25px;
+      padding : 10px 35px;
+      font-size: 18px;
+      font-weight: 300;
+      background: #1e3a8a;
+      color:white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+     }
+     button:hover{
+      background: #4c1d95;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(76,29,149,0.35);
+
+     }
+     .empty-msg{
+       text-align: center;
+       color: #7e22ce;
+       font-size: 20px;
+     }
+     .nav-buttons{
+      
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 15px;
+      
+     }
+     .nav-btn{
+      width: 45px;
+      height :45px;
+     
+      border-radius: 50%;
+      border: none;
+      background: #4a6cf7;
+      color: white;
+      font-size: 18px;
+      margin : 10px;
+      cursor: pointer;
+      transition:  0.3s;
+      border: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+
+     }
+     .nav-btn:hover{
+      background: #2d4ed8;
+      transform: scale(1.1);
+     }
+     .btn{
+        text-align: center;
+        align-items: center;
+        margin-top: 0;
+        size: 50px;
+            
+        }
+    </style>
+    <script>
+      
+      function checkAns(correctLetter){
+        
+        let selected = document.querySelector('input[name="option"]:checked');
+        // if (!selected){
+        //   alert("Please select an answer!");
+        // }
+        let result = document.getElementById('result');
+        if (correctLetter === selected.value){
+          result.innerHTML="Corrected answer!";
+          result.style.color ="green";
+        }
+        else {
+          result.innerHTML="Wrong Answer!";
+          result.style.color="red";
+
+        }
+      }
+      function nextQuestion(){
+        window.location.href = "/questions/"+id+"/next/";
+      }
+      function checkTextAnswer(userText){
+        let correctAnswer = "{{ q.correct_answer }}";
+        if (userText.tolowerCase() === correctAnswer.tolowerCase()){
+          alert("correct ans");
+        }
+        else{
+          alert("Wrong answer❌");
+        }
+      }
+      function prevQuestion(){
+        window.location.href = "/question/"+id+"/prev/";
+      }
+    </script>
+</head>
+<body>
+    <div class="question-container">
+   
+    <a href="{% url 'dashboard' %}" class="ap">
+          <button class="btn"> GO Home</button></a>
+          <h2>MCQ Test</h2>
+    <form action="" method="POST">
+        {% csrf_token %}
+        {% for q in questions %} 
+        
+
+
+
+        <div class="question-card">
+         
+            <div class="question-text">
+                Q:{{ forloop.counter }}.{{q.question }}
+            </div><br>
+            {% for q in questions %}
+          <label class="option"><input type ="radio" name="answer" value="A">{{q.option_a }} <br></label> <br>
+          <label class="option"><input type ="radio" name="answer" value="B" > {{q.option_b }}<br></label><br>
+          <label class="option"><input type ="radio" name="answer" value="C" > {{q.option_c }}<br></label><br>
+          <label class="option"><input type ="radio" name="answer" value="D" > {{q.option_d }}<br></label><br>
+          {% endfor %}
+          
+          <hr>
+          {% if show_result %}
+           <div style = "margin-bottom: 10px; font-weight: bold;">
+             {% if is_correct %}
+             <span style="color:green;">✅correct Answer!</span>
+             {% else %}
+              <span style="color:red;">❌Wrong Answer</span>
+              {% endif %}
+           </div>
+           {% endif %}
+       
+        <div class="nav-buttons"> 
+          <button class="nav-btn" onclick="prevQuestion()">&#8592</button>
+          <button type="submit" onclick=" checkAns('B')"> Submit</button>
+        
+          <button class="nav-btn" onclick="nextQuestion()">&#8594</button>
+        </div> 
+        {% empty %}
+          <div  class="empty-msg"> No questions Available</div></div>
+        {% endfor %}
+        
+        
+
+       <div class="result-box" style="margin-top:20px ;padding:15px ;border:1px solid #ccc;">
+          {% if show_result %}
+          <p>Your answer : {{ selected_option}}</p>
+          <p> correct answer : {{questions.0.correct_answer}}</p>
+       
+       </div>
+       {% endif %}
+        
+        
+        
+
+    </form>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,146 @@
+{% extends "des/base.html" %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{%block title %}Contact Us - AI classroom {% endblock %}</title>
+    {% block content %}
+    <style>
+        body{
+            margin :0;
+            font-family: 'Segoe UI',sans-serif;
+            background: #f5f7fb;
+
+        }
+        .contenct-section{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+
+
+        }
+        .conteiner{
+            width: 95%;
+            max-width: 650px;
+            background: #ffffff;
+            padding : 35px 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .content-email{
+            margin : -10px 0 20px 0;
+            font-size: 14px;
+            color :#44556b;
+
+        }
+        .subtitle{
+            margin: 0  0 10px 0;
+            font-size: 14px;
+            color : #6b7a8c;
+        }
+        .conteiner h2{
+            margin: 0 0 6px 0;
+            font-size: 24px;
+            color : #1f2d3d;
+        }
+        
+        .content-form{
+            display: flex;
+            flex-direction: column;
+            gap:18px;
+        }
+        .input-group{
+            display: flex;
+            flex-direction: column;
+        }
+        .input-group label{
+            font-size: 13px;
+            margin-bottom: 6px;
+            color : #2c3e50;
+        }
+        input,textarea{
+            border: 1px solid #dfe3eb;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.25s;
+            font-family: inherit;
+        }
+        input:focus,textarea:focus{
+            border-color: #4c84ff;
+            box-shadow: 0 0 0 3px rgba(76,132,255,0.12);
+        }
+        .btn{
+            margin-top: 10px;
+            border: none;
+            border-radius: 10px;
+            padding: 11px;
+            font-size: 14px;
+            font-weight: 600;
+            background: #4c84ff;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:hover{
+            background: #3b6fe0;
+        }
+        .content-email span{
+            color : #4c84ff;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <section class="contenct-section">
+        <div class="container">
+            <h2>contenct Us</h2>
+            <p class="subtitle">
+                Have Questions,feedbak, or suggestions? We'd love to hear from you.
+            </p>
+            <p class="content-email">
+                📧<span>aiclassroom@example.com</span>
+            </p>
+            <form action=""class="content-form" method="POST">
+                {% csrf_token %}
+                
+                <div class="input-group">
+                    <label for="">Your Name</label>
+                    {{form.name}}
+
+                
+                </div>
+                <div class="input-group">
+                    <label for="">Email Adress</label>
+                    {{form.email}}
+
+                
+                </div>
+                <div class="input-group">
+                    <label for="">Message</label>
+                   {{ form.message}}
+
+                
+                </div>
+                <button type="submit" class="btn">Submit</button>
+                 {% if success %}
+                  <p style="color:green ;margin-bottom: 15px;">✅Message sent successfully</p>
+                 {% endif %}
+
+            </form>
+        </div>
+    </section>
+
+   
+
+    {% endblock %}
+</body>
+
+</html>
